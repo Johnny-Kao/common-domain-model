@@ -12,6 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class VectorOperationImplTest extends AbstractFunctionTest {
 
@@ -83,6 +84,15 @@ public class VectorOperationImplTest extends AbstractFunctionTest {
 		check(minExpected, vectorOp.evaluate(ArithmeticOperationEnum.MIN, left, right));
 		check(addShortLeftExpected, vectorOp.evaluate(ArithmeticOperationEnum.ADD, shortList, right));
 		check(addShortRightExpected, vectorOp.evaluate(ArithmeticOperationEnum.ADD, left, shortList));
+	}
+
+	@Test
+	void shouldPropagateArithmeticFailures() {
+		List<BigDecimal> left = Arrays.asList(BigDecimal.ONE);
+		List<BigDecimal> right = Arrays.asList(BigDecimal.ZERO);
+
+		assertThrows(ArithmeticException.class, () ->
+				vectorOp.evaluate(ArithmeticOperationEnum.DIVIDE, left, right));
 	}
 
 	void check(List<BigDecimal> expected, List<BigDecimal> actual) {

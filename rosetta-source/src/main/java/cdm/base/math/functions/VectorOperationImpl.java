@@ -40,8 +40,8 @@ public class VectorOperationImpl extends VectorOperation {
 				BigDecimal val = eval.apply(lhs, rhs);      // apply the operation
 				result.add(val);
 			} catch (ArithmeticException e) {
-				// Should this re-throw?
 				LOGGER.error("Arithmetic operation failed: lhs {}, rhs {}", lhs, rhs, e);
+				throw e;
 			}
 		}
 		return result;

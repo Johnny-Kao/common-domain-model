@@ -209,8 +209,6 @@ func CollectAllCalculationPeriodsSchedules:
     add fpmlCommodityCalculationPeriodsScheduleList:
         fpmlCommodityOption -> calculationPeriodsSchedule
     add fpmlCommodityCalculationPeriodsScheduleList:
-        fpmlCommodityOption -> calculationPeriodsSchedule
-    add fpmlCommodityCalculationPeriodsScheduleList:
         fpmlCommodityOption -> floatingStrikePricePerUnitSchedule
 
 func ExtractCommodityCalculationPeriodsScheduleFromHref:
@@ -240,7 +238,6 @@ func CollectAllCalculationPeriods:
     output:
         fpmlCommodityCalculationPeriods fpml.AdjustableDates (0..*)
 
-    add fpmlCommodityCalculationPeriods: fpmlCommodityOption -> calculationPeriods
     add fpmlCommodityCalculationPeriods: fpmlCommodityOption -> calculationPeriods
 
 func ExtractCommodityCalculationPeriodsFromHref:

@@ -23,6 +23,9 @@ public class CalculateCommodityCalculationPeriodsImpl extends CalculateCommodity
         if (period == null || periodMultiplier == null) {
             return new ArrayList<>();
         }
+        if (periodMultiplier <= 0) {
+            throw new IllegalArgumentException("periodMultiplier must be positive");
+        }
 
         boolean balanceOfFirstPeriod = Optional.ofNullable(fpmlCommodityCalculationPeriodsSchedule.getBalanceOfFirstPeriod()).orElse(false);
 
@@ -51,7 +54,7 @@ public class CalculateCommodityCalculationPeriodsImpl extends CalculateCommodity
             case Y:
                 return date.plusYears(periodMultiplier);
             default:
-                return date;
+                throw new IllegalArgumentException("Unsupported commodity calculation period: " + period);
         }
     }
 }
